@@ -4,7 +4,6 @@
 #include <cmath>
 #include <random>
 #include <fstream>
-
 using namespace std;
 
 class QamModulator {
@@ -22,7 +21,7 @@ public:
 
     void generateConstellation() {
         int sq = sqrt(M);
-        int bits_per_axis = bits_per_symbol / 2;
+        int bits_per_axis = bits_per_symbol/2;
 
         for (int i = 0; i < sq; ++i) {
             for (int j = 0; j < sq; ++j) {
@@ -30,8 +29,8 @@ public:
                 double Q = 2 * j - sq + 1;
 
                 constellation.push_back(complex<double>(I, Q));
-                int gray_i = i ^ (i >> 1);
-                int gray_j = j ^ (j >> 1);
+                int gray_i = i^(i >> 1);
+                int gray_j = j^(j >> 1);
                 int gray_val = (gray_i << bits_per_axis) | gray_j;
                 
                 vector<int> bits(bits_per_symbol);
@@ -135,7 +134,7 @@ int main() {
     file << "Modulation,EbNo_dB,Variance,BER\n";
 
     AwgnChannel channel;
-    cout << "--- Запуск проверки BER для QAM модулятора ---" << endl;
+    cout << "Checking BER for QAM" << endl;
 
     for (int M : m_values) {
         QamModulator mod(M);

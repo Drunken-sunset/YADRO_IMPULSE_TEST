@@ -9,7 +9,7 @@ def q_func(x):
 try:
     data = pd.read_csv('ber_results.csv')
 except FileNotFoundError:
-    print("Ошибка: Файл ber_results.csv не найден! Сначала запусти C++ симуляцию.")
+    print("Ошибка: Файл ber_results.csv не найден")
     exit()
 
 plt.figure(figsize=(10, 6))
